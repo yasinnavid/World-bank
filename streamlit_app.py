@@ -6,65 +6,76 @@ from datetime import datetime
 
 st.set_page_config(page_title="Global Development Insights", page_icon="🌍", layout="wide")
 
-PRIMARY_BLUE = "#0072BC"
-DARK_BLUE = "#005A8B"
-NAVY = "#003B5C"
-SKY_BLUE = "#59C3E6"
-GRID_COLOR = "#DCEAF2"
-COLOR_SEQUENCE = ["#0072BC", "#59C3E6", "#005A8B", "#9CDBF0", "#003B5C", "#2B8CC4", "#80D4EE", "#146C94"]
+FOREST = "#176B45"
+DEEP_GREEN = "#0D4F36"
+MID_GREEN = "#2E8B62"
+MINT = "#75C9A3"
+PALE_GREEN = "#F2F9F5"
+GRID_COLOR = "#DCEAE2"
+TEXT = "#173D30"
+MUTED = "#587065"
+COLOR_SEQUENCE = ["#176B45", "#75C9A3", "#2E8B62", "#A8DCC2", "#0D4F36", "#4EAA7D", "#CFEBDD", "#6B8F7D"]
 
 st.markdown("""
 <style>
-.stApp {background: linear-gradient(180deg,#F7FBFE 0%,#EAF4FA 100%);}
-.block-container {padding-top:1.4rem;padding-bottom:2rem;max-width:1450px;}
-h1,h2,h3 {color:#003B5C;}
-.dashboard-header {padding:24px 28px;border-radius:18px;color:white;margin-bottom:20px;background:linear-gradient(110deg,#003B5C,#005A8B 42%,#0072BC 78%,#59C3E6);box-shadow:0 10px 30px rgba(0,90,139,.20);}
-.dashboard-header h1 {color:white;margin:0;font-size:2rem;}
-.dashboard-header p {color:#EAF6FC;margin:7px 0 0;}
-div[data-testid="stMetric"] {background:#FFF;border:1px solid #CFE4F0;padding:18px 20px;border-radius:15px;box-shadow:0 6px 18px rgba(0,90,139,.08);}
-div[data-testid="stMetricLabel"] {color:#466879;font-weight:600;}
-div[data-testid="stMetricValue"] {color:#005A8B;font-weight:800;}
-div[data-testid="stPlotlyChart"] {background:#FFF;border:1px solid #CFE4F0;border-radius:15px;padding:8px;overflow:hidden;box-shadow:0 5px 18px rgba(0,90,139,.06);}
-.section-title {font-size:1.15rem;font-weight:750;color:#003B5C;margin:16px 0 8px;}
-section[data-testid="stSidebar"] {background:#005A8B;}
-section[data-testid="stSidebar"] h1,section[data-testid="stSidebar"] h2,section[data-testid="stSidebar"] h3,section[data-testid="stSidebar"] label,section[data-testid="stSidebar"] p {color:#FFF !important;}
-section[data-testid="stSidebar"] div[data-baseweb="select"] > div {background:#FFF !important;border-color:#8CC9E8 !important;}
-section[data-testid="stSidebar"] div[data-baseweb="select"] span {color:#003B5C !important;}
-section[data-testid="stSidebar"] button {border-radius:10px;}
-section[data-testid="stSidebar"] button p {color:black !important;}
+.stApp{background:linear-gradient(180deg,#FFFFFF 0%,#F2F9F5 100%)}
+.block-container{padding-top:.8rem;padding-bottom:2rem;max-width:1780px}
+h1,h2,h3{color:#173D30}
+.dashboard-header{height:122px;padding:0 34px;border-radius:16px;color:#fff;margin-bottom:14px;
+ background:linear-gradient(108deg,#0D4F36 0%,#176B45 52%,#2E8B62 100%);
+ box-shadow:0 10px 24px rgba(13,79,54,.18);display:grid;grid-template-columns:minmax(0,1fr) 1px auto;
+ align-items:center;column-gap:24px}
+.header-copy{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.dashboard-header h1{color:#fff;margin:0!important;padding:0!important;font-size:2rem;line-height:1.04;font-weight:800}
+.dashboard-header p{color:#EAF7F0;margin:0!important;padding:0!important;font-size:1.05rem}
+.header-divider{width:1px;height:58px;background:rgba(255,255,255,.78)}
+.header-credit{height:76px;display:flex;align-items:center;color:#fff;font-size:.92rem;white-space:nowrap}
+.filter-panel{background:#fff;border:1px solid #CFE3D7;border-radius:14px;padding:14px 18px 8px;
+ box-shadow:0 5px 16px rgba(13,79,54,.07);margin:0 0 15px}
+.filter-title{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#176B45;margin-bottom:2px}
+.filter-note{font-size:.84rem;color:#587065;margin-bottom:6px}
+div[data-testid="stMetric"]{background:#fff;border:1px solid #CFE3D7;border-top:4px solid #176B45;
+ padding:12px 16px;border-radius:13px;box-shadow:0 5px 14px rgba(13,79,54,.08);min-height:120px}
+div[data-testid="stMetricLabel"]{color:#587065;font-weight:650;font-size:.84rem}
+div[data-testid="stMetricValue"]{color:#173D30;font-weight:800;font-size:1.8rem}
+div[data-testid="stPlotlyChart"]{background:#fff;border:1px solid #CFE3D7;border-radius:14px;padding:7px;
+ overflow:hidden;box-shadow:0 5px 16px rgba(13,79,54,.06)}
+.section-title{font-size:1.2rem;font-weight:800;color:#173D30;margin:13px 0 8px}
+div[data-testid="stExpander"]{background:#fff;border:1px solid #CFE3D7;border-radius:12px}
+/* Top filter controls */
+div[data-testid="stSelectbox"]>div>div,div[data-testid="stMultiSelect"]>div>div{border-color:#A9CDB8;border-radius:9px}
+div[data-testid="stSlider"] [data-baseweb="slider"] div[role="slider"]{background:#176B45}
+.filter-panel + div div[data-testid="stButton"] button,div[data-testid="stButton"] button{border-radius:9px}
+@media(max-width:900px){.dashboard-header{height:auto;min-height:120px;padding:18px 22px;grid-template-columns:1fr}.dashboard-header h1{font-size:1.55rem}.header-divider,.header-credit{display:none}.block-container{padding-top:.5rem}div[data-testid="stMetricValue"]{font-size:1.45rem}}
+@media print{@page{size:A4 landscape;margin:10mm}header[data-testid="stHeader"],div[data-testid="stToolbar"],div[data-testid="stDecoration"],div[data-testid="stStatusWidget"],.stDeployButton{display:none!important}.block-container{max-width:none!important;padding:0!important}.dashboard-header,div[data-testid="stMetric"],div[data-testid="stPlotlyChart"]{box-shadow:none!important;break-inside:avoid}}
 </style>
-""", unsafe_allow_html=True)
-
+""",unsafe_allow_html=True)
 COUNTRIES = {
-    "Greece":"GRC","Germany":"DEU","France":"FRA","Italy":"ITA","Spain":"ESP","Portugal":"PRT",
-    "Netherlands":"NLD","Belgium":"BEL","Austria":"AUT","Sweden":"SWE","Norway":"NOR","Denmark":"DNK",
-    "Finland":"FIN","Ireland":"IRL","Poland":"POL","Romania":"ROU","Bulgaria":"BGR","Türkiye":"TUR",
-    "United Kingdom":"GBR","United States":"USA","Canada":"CAN","Brazil":"BRA","Argentina":"ARG","Mexico":"MEX",
-    "India":"IND","China":"CHN","Japan":"JPN","South Korea":"KOR","Australia":"AUS","South Africa":"ZAF",
-    "Egypt":"EGY","Kenya":"KEN"
+    "Albania":"ALB","Austria":"AUT","Belgium":"BEL","Bosnia and Herzegovina":"BIH",
+    "Bulgaria":"BGR","Croatia":"HRV","Cyprus":"CYP","Czechia":"CZE","Denmark":"DNK",
+    "Estonia":"EST","Finland":"FIN","France":"FRA","Germany":"DEU","Greece":"GRC",
+    "Hungary":"HUN","Iceland":"ISL","Ireland":"IRL","Italy":"ITA","Latvia":"LVA",
+    "Lithuania":"LTU","Luxembourg":"LUX","Malta":"MLT","Montenegro":"MNE",
+    "Netherlands":"NLD","North Macedonia":"MKD","Norway":"NOR","Poland":"POL",
+    "Portugal":"PRT","Romania":"ROU","Serbia":"SRB","Slovak Republic":"SVK",
+    "Slovenia":"SVN","Spain":"ESP","Sweden":"SWE","Switzerland":"CHE",
+    "Türkiye":"TUR","Ukraine":"UKR","United Kingdom":"GBR"
 }
-
-# Approximate coordinates of national capitals. These are used only to position
-# selected countries on the real tile-based map.
 CAPITALS = {
-    "GRC": (37.9838, 23.7275, "Athens"), "DEU": (52.5200, 13.4050, "Berlin"),
-    "FRA": (48.8566, 2.3522, "Paris"), "ITA": (41.9028, 12.4964, "Rome"),
-    "ESP": (40.4168, -3.7038, "Madrid"), "PRT": (38.7223, -9.1393, "Lisbon"),
-    "NLD": (52.3676, 4.9041, "Amsterdam"), "BEL": (50.8503, 4.3517, "Brussels"),
-    "AUT": (48.2082, 16.3738, "Vienna"), "SWE": (59.3293, 18.0686, "Stockholm"),
-    "NOR": (59.9139, 10.7522, "Oslo"), "DNK": (55.6761, 12.5683, "Copenhagen"),
-    "FIN": (60.1699, 24.9384, "Helsinki"), "IRL": (53.3498, -6.2603, "Dublin"),
-    "POL": (52.2297, 21.0122, "Warsaw"), "ROU": (44.4268, 26.1025, "Bucharest"),
-    "BGR": (42.6977, 23.3219, "Sofia"), "TUR": (39.9334, 32.8597, "Ankara"),
-    "GBR": (51.5074, -0.1278, "London"), "USA": (38.9072, -77.0369, "Washington, D.C."),
-    "CAN": (45.4215, -75.6972, "Ottawa"), "BRA": (-15.7939, -47.8828, "Brasilia"),
-    "ARG": (-34.6037, -58.3816, "Buenos Aires"), "MEX": (19.4326, -99.1332, "Mexico City"),
-    "IND": (28.6139, 77.2090, "New Delhi"), "CHN": (39.9042, 116.4074, "Beijing"),
-    "JPN": (35.6762, 139.6503, "Tokyo"), "KOR": (37.5665, 126.9780, "Seoul"),
-    "AUS": (-35.2809, 149.1300, "Canberra"), "ZAF": (-25.7479, 28.2293, "Pretoria"),
-    "EGY": (30.0444, 31.2357, "Cairo"), "KEN": (-1.2921, 36.8219, "Nairobi")
+    "ALB":(41.3275,19.8187,"Tirana"),"AUT":(48.2082,16.3738,"Vienna"),"BEL":(50.8503,4.3517,"Brussels"),
+    "BIH":(43.8563,18.4131,"Sarajevo"),"BGR":(42.6977,23.3219,"Sofia"),"HRV":(45.8150,15.9819,"Zagreb"),
+    "CYP":(35.1856,33.3823,"Nicosia"),"CZE":(50.0755,14.4378,"Prague"),"DNK":(55.6761,12.5683,"Copenhagen"),
+    "EST":(59.4370,24.7536,"Tallinn"),"FIN":(60.1699,24.9384,"Helsinki"),"FRA":(48.8566,2.3522,"Paris"),
+    "DEU":(52.5200,13.4050,"Berlin"),"GRC":(37.9838,23.7275,"Athens"),"HUN":(47.4979,19.0402,"Budapest"),
+    "ISL":(64.1466,-21.9426,"Reykjavik"),"IRL":(53.3498,-6.2603,"Dublin"),"ITA":(41.9028,12.4964,"Rome"),
+    "LVA":(56.9496,24.1052,"Riga"),"LTU":(54.6872,25.2797,"Vilnius"),"LUX":(49.6116,6.1319,"Luxembourg"),
+    "MLT":(35.8989,14.5146,"Valletta"),"MNE":(42.4304,19.2594,"Podgorica"),"NLD":(52.3676,4.9041,"Amsterdam"),
+    "MKD":(41.9981,21.4254,"Skopje"),"NOR":(59.9139,10.7522,"Oslo"),"POL":(52.2297,21.0122,"Warsaw"),
+    "PRT":(38.7223,-9.1393,"Lisbon"),"ROU":(44.4268,26.1025,"Bucharest"),"SRB":(44.7866,20.4489,"Belgrade"),
+    "SVK":(48.1486,17.1077,"Bratislava"),"SVN":(46.0569,14.5058,"Ljubljana"),"ESP":(40.4168,-3.7038,"Madrid"),
+    "SWE":(59.3293,18.0686,"Stockholm"),"CHE":(46.9480,7.4474,"Bern"),"TUR":(39.9334,32.8597,"Ankara"),
+    "UKR":(50.4501,30.5234,"Kyiv"),"GBR":(51.5074,-0.1278,"London")
 }
-
 INDICATORS = {
     "GDP":{"code":"NY.GDP.MKTP.CD","unit":"currency","description":"Gross domestic product in current US dollars"},
     "GDP per capita":{"code":"NY.GDP.PCAP.CD","unit":"currency","description":"GDP divided by the country's population"},
@@ -147,134 +158,78 @@ def get_world_bank_data(country_codes, indicator_code, start_year, end_year):
     data["Year"] = data["Year"].astype(int)
     return data.sort_values(["Country","Year"])
 
-st.markdown("""<div class="dashboard-header"><h1>🌍 Global Development Insights</h1><p>Explore indicators retrieved directly from the World Bank Indicators API</p></div>""", unsafe_allow_html=True)
-current_year = datetime.now().year
-DEFAULT_COUNTRIES = ["Greece","Germany","France","Italy","Spain"]
-
+st.markdown("""<div class="dashboard-header"><div class="header-copy"><h1>European Development Explorer</h1><p>Compare development indicators across Europe using the World Bank Indicators API</p></div><div class="header-divider"></div><div class="header-credit">Created by Yasin Navid</div></div>""",unsafe_allow_html=True)
+current_year=datetime.now().year
+DEFAULT_COUNTRIES=["Greece","Germany","France","Italy","Spain"]
 def reset_filters():
-    st.session_state["selected_countries"] = DEFAULT_COUNTRIES
-    st.session_state["selected_indicator"] = "GDP per capita"
-    st.session_state["selected_years"] = (2000, current_year)
+    st.session_state["selected_countries"]=DEFAULT_COUNTRIES
+    st.session_state["selected_indicator"]="GDP per capita"
+    st.session_state["selected_years"]=(2000,current_year)
 
-with st.sidebar:
-    st.header("Dashboard Filters")
-    st.button("↻ Clear all filters", use_container_width=True, on_click=reset_filters)
-    st.caption("Choose countries, an indicator and a period.")
-    selected_countries = st.multiselect("Countries", list(COUNTRIES.keys()), default=DEFAULT_COUNTRIES, key="selected_countries")
-    selected_indicator = st.selectbox("Development indicator", list(INDICATORS.keys()), index=list(INDICATORS.keys()).index("GDP per capita"), key="selected_indicator")
-    selected_years = st.slider("Year range", min_value=1990, max_value=current_year, value=(2000,current_year), step=1, key="selected_years")
-    st.divider()
-    st.markdown("### Selected indicator")
-    st.write(INDICATORS[selected_indicator]["description"])
-    st.caption("Data is retrieved from the World Bank API and cached for one hour.")
-
+st.markdown('<div class="filter-panel"><div class="filter-title">Dashboard filters</div><div class="filter-note">Select up to 10 European countries, one indicator and a year range.</div></div>',unsafe_allow_html=True)
+f1,f2,f3,f4=st.columns([2.4,1.8,2.2,.9],vertical_alignment="bottom")
+with f1:
+    selected_countries=st.multiselect("European countries",list(COUNTRIES.keys()),default=DEFAULT_COUNTRIES,key="selected_countries",placeholder="Select countries")
+with f2:
+    selected_indicator=st.selectbox("Development indicator",list(INDICATORS.keys()),index=list(INDICATORS.keys()).index("GDP per capita"),key="selected_indicator")
+with f3:
+    selected_years=st.slider("Year range",min_value=1990,max_value=current_year,value=(2000,current_year),step=1,key="selected_years")
+with f4:
+    st.button("↻ Reset filters",use_container_width=True,on_click=reset_filters)
+indicator_information=INDICATORS[selected_indicator]
+st.caption(f"{indicator_information['description']} · Data is retrieved from the World Bank API and cached for one hour.")
 if not selected_countries:
-    st.warning("Please select at least one country.")
-    st.stop()
-if len(selected_countries) > 10:
-    st.warning("Please select no more than 10 countries so the charts remain readable.")
-    st.stop()
-
-indicator_information = INDICATORS[selected_indicator]
-indicator_code = indicator_information["code"]
-indicator_unit = indicator_information["unit"]
-start_year, end_year = selected_years
-selected_country_codes = [COUNTRIES[c] for c in selected_countries]
-
+    st.warning("Please select at least one European country.");st.stop()
+if len(selected_countries)>10:
+    st.warning("Please select no more than 10 countries so the charts remain readable.");st.stop()
+indicator_code=indicator_information["code"];indicator_unit=indicator_information["unit"]
+start_year,end_year=selected_years
+selected_country_codes=[COUNTRIES[c] for c in selected_countries]
 with st.spinner("Retrieving data from the World Bank API..."):
-    try:
-        df = get_world_bank_data(selected_country_codes, indicator_code, start_year, end_year)
+    try: df=get_world_bank_data(selected_country_codes,indicator_code,start_year,end_year)
     except RuntimeError as error:
-        st.error(str(error))
-        st.info("Wait a moment and refresh the page. The public API may occasionally respond slowly.")
-        st.stop()
-
+        st.error(str(error));st.info("Wait a moment and refresh the page. The public API may occasionally respond slowly.");st.stop()
 if df.empty:
-    st.warning("The World Bank API did not return data for this combination of countries, indicator and years.")
-    st.stop()
+    st.warning("The World Bank API did not return data for this combination of countries, indicator and years.");st.stop()
+latest_values=(df.sort_values("Year").groupby(["Country","Country_Code"],as_index=False).tail(1).sort_values("Value",ascending=False))
+st.markdown('<div class="section-title">Latest available values</div>',unsafe_allow_html=True)
+card_columns=st.columns(min(len(latest_values),5))
+for index,(_,row) in enumerate(latest_values.head(5).iterrows()):
+    with card_columns[index]: st.metric(label=f"{row['Country']} · {row['Year']}",value=format_value(row["Value"],indicator_unit))
+if len(latest_values)>5: st.caption("Cards show the five highest latest values. All selected countries remain visible below.")
 
-latest_values = df.sort_values("Year").groupby(["Country","Country_Code"], as_index=False).tail(1).sort_values("Value",ascending=False)
-
-st.markdown('<div class="section-title">Latest available values</div>', unsafe_allow_html=True)
-card_columns = st.columns(min(len(latest_values),5))
-for index, (_, row) in enumerate(latest_values.head(5).iterrows()):
-    with card_columns[index]:
-        st.metric(label=f"{row['Country']} · {row['Year']}", value=format_value(row["Value"], indicator_unit))
-if len(latest_values) > 5:
-    st.caption("The cards show five countries. All selected countries remain visible in the charts.")
-
-st.markdown('<div class="section-title">Historical trend</div>', unsafe_allow_html=True)
-fig_trend = px.line(df,x="Year",y="Value",color="Country",markers=True,color_discrete_sequence=COLOR_SEQUENCE,hover_data={"Country_Code":False,"Indicator":False})
+st.markdown('<div class="section-title">Historical trend</div>',unsafe_allow_html=True)
+fig_trend=px.line(df,x="Year",y="Value",color="Country",markers=True,color_discrete_sequence=COLOR_SEQUENCE,hover_data={"Country_Code":False,"Indicator":False})
 style_chart(fig_trend,f"{selected_indicator} over time",470,True)
-fig_trend.update_traces(line=dict(width=3),marker=dict(size=7),hovertemplate="<b>%{fullData.name}</b><br>Year: %{x}<br>Value: %{y:,.2f}<extra></extra>")
-y_axis_settings = axis_format(indicator_unit)
+fig_trend.update_traces(line=dict(width=3),marker=dict(size=6),hovertemplate="<b>%{fullData.name}</b><br>Year: %{x}<br>Value: %{y:,.2f}<extra></extra>")
+y_axis_settings=axis_format(indicator_unit)
 fig_trend.update_yaxes(title=selected_indicator,gridcolor=GRID_COLOR,zerolinecolor=GRID_COLOR,**y_axis_settings)
 fig_trend.update_xaxes(title="Year",dtick=2,gridcolor=GRID_COLOR)
 st.plotly_chart(fig_trend,use_container_width=True)
 
-st.markdown('<div class="section-title">Latest country comparison</div>', unsafe_allow_html=True)
-left_column,right_column = st.columns([1,1.25])
-
+st.markdown('<div class="section-title">Latest European comparison</div>',unsafe_allow_html=True)
+left_column,right_column=st.columns([1,1.35])
 with left_column:
-    bar_data = latest_values.sort_values("Value",ascending=True)
-    fig_bar = px.bar(bar_data,x="Value",y="Country",orientation="h",color="Value",color_continuous_scale=["#D9F0FA","#59C3E6","#0072BC","#005A8B"],text_auto=".3s",hover_data={"Year":True,"Country_Code":False})
-    style_chart(fig_bar,f"Latest {selected_indicator.lower()}",470,False)
-    fig_bar.update_layout(coloraxis_showscale=False)
-    fig_bar.update_xaxes(title=selected_indicator,gridcolor=GRID_COLOR,**y_axis_settings)
-    fig_bar.update_yaxes(title="")
+    bar_data=latest_values.sort_values("Value",ascending=True)
+    fig_bar=px.bar(bar_data,x="Value",y="Country",orientation="h",color="Value",color_continuous_scale=["#D9F0E3","#75C9A3","#2E8B62","#0D4F36"],text_auto=".3s",hover_data={"Year":True,"Country_Code":False})
+    style_chart(fig_bar,f"Latest {selected_indicator.lower()}",500,False);fig_bar.update_layout(coloraxis_showscale=False)
+    fig_bar.update_xaxes(title=selected_indicator,gridcolor=GRID_COLOR,**y_axis_settings);fig_bar.update_yaxes(title="")
     st.plotly_chart(fig_bar,use_container_width=True)
-
 with right_column:
-    map_data = latest_values.copy()
-    map_data["Latitude"] = map_data["Country_Code"].map(lambda code: CAPITALS.get(code, (None,None,None))[0])
-    map_data["Longitude"] = map_data["Country_Code"].map(lambda code: CAPITALS.get(code, (None,None,None))[1])
-    map_data["Capital"] = map_data["Country_Code"].map(lambda code: CAPITALS.get(code, (None,None,None))[2])
-    map_data = map_data.dropna(subset=["Latitude","Longitude"])
-
-    # Use a square-root marker size so very large indicators such as GDP or population
-    # do not make smaller countries practically invisible.
-    positive_values = map_data["Value"].clip(lower=0)
-    max_value = positive_values.max()
-    if max_value > 0:
-        map_data["Marker_Size"] = 10 + 24 * (positive_values / max_value) ** 0.5
-    else:
-        map_data["Marker_Size"] = 16
-
-    fig_map = px.scatter_map(
-        map_data,
-        lat="Latitude",
-        lon="Longitude",
-        color="Value",
-        size="Marker_Size",
-        size_max=30,
-        hover_name="Country",
-        hover_data={
-            "Capital": True,
-            "Year": True,
-            "Value": ":,.2f",
-            "Marker_Size": False,
-            "Latitude": False,
-            "Longitude": False,
-        },
-        color_continuous_scale=["#80D4EE","#0072BC","#003B5C"],
-        map_style="open-street-map",
-        zoom=0.6,
-    )
-    fig_map.update_traces(marker=dict(opacity=0.88))
-    fig_map.update_layout(
-        title=dict(text=f"Geographic view: {selected_indicator}",x=.02,y=.97,xanchor="left",yanchor="top",font=dict(size=18,color=NAVY)),
-        height=470,
-        margin=dict(l=8,r=8,t=65,b=8),
-        paper_bgcolor="rgba(0,0,0,0)",
-        coloraxis_colorbar=dict(title=selected_indicator,thickness=12,len=.60),
-    )
+    map_data=latest_values.copy()
+    map_data["Latitude"]=map_data["Country_Code"].map(lambda c:CAPITALS.get(c,(None,None,None))[0])
+    map_data["Longitude"]=map_data["Country_Code"].map(lambda c:CAPITALS.get(c,(None,None,None))[1])
+    map_data["Capital"]=map_data["Country_Code"].map(lambda c:CAPITALS.get(c,(None,None,None))[2])
+    map_data=map_data.dropna(subset=["Latitude","Longitude"])
+    fig_map=px.scatter_map(map_data,lat="Latitude",lon="Longitude",size="Value",size_max=50,hover_name="Country",hover_data={"Capital":True,"Year":True,"Value":":,.2f","Latitude":False,"Longitude":False},map_style="carto-positron",zoom=2.2,center={"lat":50,"lon":12})
+    fig_map.update_traces(marker=dict(color=FOREST,opacity=.88,sizemin=7))
+    fig_map.update_layout(title=dict(text=f"European geographic view: {selected_indicator}",x=.02,y=.97,xanchor="left",yanchor="top",font=dict(size=18,color=TEXT)),height=500,margin=dict(l=8,r=8,t=65,b=8),paper_bgcolor="rgba(0,0,0,0)",showlegend=False)
     st.plotly_chart(fig_map,use_container_width=True)
 
 with st.expander("View and download the API data"):
-    table_data = df[["Country","Country_Code","Year","Indicator","Value"]].sort_values(["Year","Country"],ascending=[False,True])
+    table_data=df[["Country","Country_Code","Year","Indicator","Value"]].sort_values(["Year","Country"],ascending=[False,True])
     st.dataframe(table_data,use_container_width=True,hide_index=True,column_config={"Country_Code":st.column_config.TextColumn("Country code"),"Value":st.column_config.NumberColumn(selected_indicator,format="%.2f")})
-    csv_data = table_data.to_csv(index=False).encode("utf-8")
-    file_name = selected_indicator.lower().replace(" ","_").replace("₂","2") + "_world_bank_data.csv"
+    csv_data=table_data.to_csv(index=False).encode("utf-8")
+    file_name=selected_indicator.lower().replace(" ","_").replace("₂","2")+"_world_bank_europe.csv"
     st.download_button("Download selected data as CSV",data=csv_data,file_name=file_name,mime="text/csv")
-
-st.caption(f"Showing {len(df):,} observations for {len(selected_countries)} selected countries. Data source: World Bank Indicators API.")
+st.caption(f"Showing {len(df):,} observations for {len(selected_countries)} selected European countries. Data source: World Bank Indicators API.")
