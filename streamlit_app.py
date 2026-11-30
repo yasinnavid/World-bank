@@ -114,7 +114,7 @@ def axis_format(unit):
 
 def style_chart(fig, title, height=420, legend=False):
     fig.update_layout(
-        title=dict(text=title,x=.02,y=.96,xanchor="left",yanchor="top",font=dict(size=18,color=NAVY)),
+        title=dict(text=title,x=.02,y=.96,xanchor="left",yanchor="top",font=dict(size=18,color=TEXT)),
         height=height,margin=dict(l=18,r=18,t=108 if legend else 80,b=25),plot_bgcolor="white",
         paper_bgcolor="rgba(0,0,0,0)",font=dict(color="#365B6D"),hoverlabel=dict(bgcolor="white",font_size=13)
     )
