@@ -50,6 +50,39 @@ div[data-testid="stSlider"] [data-baseweb="slider"] div[role="slider"]{backgroun
 @media print{@page{size:A4 landscape;margin:10mm}header[data-testid="stHeader"],div[data-testid="stToolbar"],div[data-testid="stDecoration"],div[data-testid="stStatusWidget"],.stDeployButton{display:none!important}.block-container{max-width:none!important;padding:0!important}.dashboard-header,div[data-testid="stMetric"],div[data-testid="stPlotlyChart"]{box-shadow:none!important;break-inside:avoid}}
 </style>
 """,unsafe_allow_html=True)
+
+# Final header sizing/alignment override
+st.markdown("""
+<style>
+.dashboard-header{
+    height:154px !important;
+    min-height:154px !important;
+    padding:0 40px !important;
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) 1px auto !important;
+    align-items:center !important;
+    column-gap:28px !important;
+}
+.header-copy{
+    height:92px !important;
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+    align-items:flex-start !important;
+    gap:5px !important;
+}
+.dashboard-header h1{margin:0 !important;padding:0 !important;line-height:1.06 !important;}
+.dashboard-header p{margin:0 !important;padding:0 !important;line-height:1.12 !important;}
+.header-divider{height:66px !important;align-self:center !important;}
+.header-credit{height:92px !important;display:flex !important;align-items:center !important;margin:0 !important;padding:0 !important;}
+@media(max-width:900px){
+    .dashboard-header{height:auto !important;min-height:134px !important;padding:20px 24px !important;grid-template-columns:1fr !important;}
+    .header-copy{height:auto !important;min-height:88px !important;justify-content:center !important;}
+    .header-divider,.header-credit{display:none !important;}
+}
+</style>
+""",unsafe_allow_html=True)
+
 COUNTRIES = {
     "Albania":"ALB","Austria":"AUT","Belgium":"BEL","Bosnia and Herzegovina":"BIH",
     "Bulgaria":"BGR","Croatia":"HRV","Cyprus":"CYP","Czechia":"CZE","Denmark":"DNK",
