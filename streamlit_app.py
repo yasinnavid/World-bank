@@ -191,7 +191,7 @@ def get_world_bank_data(country_codes, indicator_code, start_year, end_year):
     data["Year"] = data["Year"].astype(int)
     return data.sort_values(["Country","Year"])
 
-st.markdown("""<div class="dashboard-header"><div class="header-copy"><h1>European Development Explorer</h1><p>Compare development indicators across Europe using the World Bank Indicators API</p></div><div class="header-divider"></div><div class="header-credit">Created by Yasin Navid</div></div>""",unsafe_allow_html=True)
+st.markdown("""<div class="dashboard-header"><div class="header-copy"><h1>European Development Indicators</h1><p>Compare development indicators across Europe using the World Bank Indicators API</p></div><div class="header-divider"></div><div class="header-credit">Created by Yasin Navid</div></div>""",unsafe_allow_html=True)
 current_year=datetime.now().year
 DEFAULT_COUNTRIES=["Greece","Germany","France","Italy","Spain"]
 def reset_filters():
@@ -225,20 +225,11 @@ with st.spinner("Retrieving data from the World Bank API..."):
 if df.empty:
     st.warning("The World Bank API did not return data for this combination of countries, indicator and years.");st.stop()
 latest_values=(df.sort_values("Year").groupby(["Country","Country_Code"],as_index=False).tail(1).sort_values("Value",ascending=False))
-st.markdown('<div class="section-title">Latest available values</div>',unsafe_allow_html=True)
+st.markdown(f'<div class="section-title">{selected_indicator}</div>',unsafe_allow_html=True)
 card_columns=st.columns(min(len(latest_values),5))
 for index,(_,row) in enumerate(latest_values.head(5).iterrows()):
     with card_columns[index]: st.metric(label=f"{row['Country']} · {row['Year']}",value=format_value(row["Value"],indicator_unit))
 if len(latest_values)>5: st.caption("Cards show the five highest latest values. All selected countries remain visible below.")
-
-st.markdown('<div class="section-title">Historical trend</div>',unsafe_allow_html=True)
-fig_trend=px.line(df,x="Year",y="Value",color="Country",markers=True,color_discrete_sequence=COLOR_SEQUENCE,hover_data={"Country_Code":False,"Indicator":False})
-style_chart(fig_trend,f"{selected_indicator} over time",470,True)
-fig_trend.update_traces(line=dict(width=3),marker=dict(size=6),hovertemplate="<b>%{fullData.name}</b><br>Year: %{x}<br>Value: %{y:,.2f}<extra></extra>")
-y_axis_settings=axis_format(indicator_unit)
-fig_trend.update_yaxes(title=selected_indicator,gridcolor=GRID_COLOR,zerolinecolor=GRID_COLOR,**y_axis_settings)
-fig_trend.update_xaxes(title="Year",dtick=2,gridcolor=GRID_COLOR)
-st.plotly_chart(fig_trend,use_container_width=True)
 
 st.markdown('<div class="section-title">Latest European comparison</div>',unsafe_allow_html=True)
 left_column,right_column=st.columns([1,1.35])
@@ -246,7 +237,7 @@ with left_column:
     bar_data=latest_values.sort_values("Value",ascending=True)
     fig_bar=px.bar(bar_data,x="Value",y="Country",orientation="h",color="Value",color_continuous_scale=["#D9F0E3","#75C9A3","#2E8B62","#0D4F36"],text_auto=".3s",hover_data={"Year":True,"Country_Code":False})
     style_chart(fig_bar,f"Latest {selected_indicator.lower()}",500,False);fig_bar.update_layout(coloraxis_showscale=False)
-    fig_bar.update_xaxes(title=selected_indicator,gridcolor=GRID_COLOR,**y_axis_settings);fig_bar.update_yaxes(title="")
+    fig_bar.update_xaxes(title=selected_indicator,gridcolor=GRID_COLOR,**axis_format(indicator_unit));fig_bar.update_yaxes(title="")
     st.plotly_chart(fig_bar,use_container_width=True)
 with right_column:
     map_data=latest_values.copy()
@@ -258,6 +249,15 @@ with right_column:
     fig_map.update_traces(marker=dict(color=FOREST,opacity=.88,sizemin=7))
     fig_map.update_layout(title=dict(text=f"European geographic view: {selected_indicator}",x=.02,y=.97,xanchor="left",yanchor="top",font=dict(size=18,color=TEXT)),height=500,margin=dict(l=8,r=8,t=65,b=8),paper_bgcolor="rgba(0,0,0,0)",showlegend=False)
     st.plotly_chart(fig_map,use_container_width=True)
+
+st.markdown('<div class="section-title">Historical trend</div>',unsafe_allow_html=True)
+fig_trend=px.line(df,x="Year",y="Value",color="Country",markers=True,color_discrete_sequence=COLOR_SEQUENCE,hover_data={"Country_Code":False,"Indicator":False})
+style_chart(fig_trend,f"{selected_indicator} over time",470,True)
+fig_trend.update_traces(line=dict(width=3),marker=dict(size=6),hovertemplate="<b>%{fullData.name}</b><br>Year: %{x}<br>Value: %{y:,.2f}<extra></extra>")
+y_axis_settings=axis_format(indicator_unit)
+fig_trend.update_yaxes(title=selected_indicator,gridcolor=GRID_COLOR,zerolinecolor=GRID_COLOR,**y_axis_settings)
+fig_trend.update_xaxes(title="Year",dtick=2,gridcolor=GRID_COLOR)
+st.plotly_chart(fig_trend,use_container_width=True)
 
 with st.expander("View and download the API data"):
     table_data=df[["Country","Country_Code","Year","Indicator","Value"]].sort_values(["Year","Country"],ascending=[False,True])
